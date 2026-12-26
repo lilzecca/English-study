@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7ff"><title>English Study｜高频词汇训练</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">E</span><div><b>English Study</b><small>高频词汇 · 每天进步一点</small></div></div><button id="reset" class="ghost">重置本机记录</button></header>
+<main>
+<section class="hero"><div><p class="eyebrow">VOCABULARY TRAINING</p><h1>把单词，真正记住。</h1><p class="sub">根据你的高频词库进行随机抽查，练习、复习、追踪进步。</p></div><div class="hero-mark">Aa</div></section>
+<section class="stats"><article><span>累计答题</span><strong id="total">0</strong></article><article><span>答题正确</span><strong id="correct">0</strong></article><article><span>正确率</span><strong id="rate">0%</strong></article><article><span>错题数量</span><strong id="wrongCount">0</strong></article></section>
+<section class="workspace">
+<aside class="side"><h2>训练模式</h2><button class="mode active" data-mode="choice">英译中 · 选择题</button><button class="mode" data-mode="reverse">中译英 · 选择题</button><button class="mode" data-mode="spell">拼写挑战</button><button class="mode" data-mode="wrong">错题复习</button><div class="tip"><b>学习建议</b><p>先尝试回忆，再查看答案。答错的词会自动进入错题本。</p></div></aside>
+<section class="quiz"><div class="quiz-head"><span id="modeLabel">英译中 · 选择题</span><span id="progress">本轮第 1 题</span></div>
+<div class="question"><p id="hint">请选出这个单词的中文意思</p><h2 id="word">personal</h2><p id="phonetic">/ˈpɜːsənl/</p><div id="choices" class="choices"></div><div id="spellArea" class="spell-area hidden"><input id="answerInput" autocomplete="off" placeholder="输入英文单词"><button id="submitAnswer" class="primary">提交答案</button></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="actions"><button id="showAnswer" class="ghost">查看释义</button><button id="next" class="primary" disabled>下一题 →</button></div></div>
+</section></section>
+<section class="bottom"><div><h2>本地学习记录</h2><p>答题统计和错题保存在当前浏览器，不需要注册账号。</p></div><button id="export" class="ghost">导出学习记录</button></section>
+<footer>词库来源：你上传的《高频词汇》PDF。当前为首批试运行词条，后续会继续补齐并核对完整词库。</footer>
+</main><script src="app.js"></script></body></html>
