@@ -647,6 +647,27 @@ const words=[
 {w:"lighten",p:"",m:"减轻；变亮",f:666},
 {w:"conscience",p:"",m:"良心",f:667},
 {w:"time-consuming",p:"",m:"耗费时间的",f:668}
+,
+{w:"ambiguous",p:"",m:"模棱两可的",f:669},
+{w:"applaud",p:"",m:"鼓掌",f:670},
+{w:"assemble",p:"",m:"聚集",f:671},
+{w:"attain",p:"",m:"获得",f:672},
+{w:"vacant",p:"",m:"空的",f:673},
+{w:"deceive",p:"",m:"欺骗",f:674},
+{w:"bankrupt",p:"",m:"破产的",f:675},
+{w:"restrain",p:"",m:"抑制",f:676},
+{w:"resume",p:"",m:"简历；继续",f:677},
+{w:"revenge",p:"",m:"报复；报复",f:678},
+{w:"revive",p:"",m:"复苏",f:679},
+{w:"modify",p:"",m:"修饰；更改",f:680},
+{w:"obesity",p:"",m:"肥胖",f:681},
+{w:"delete",p:"",m:"删除",f:682},
+{w:"volatile",p:"",m:"不稳定的；易变的",f:683},
+{w:"bound",p:"",m:"必定的（to）",f:684},
+{w:"worthwhile",p:"",m:"值得（做）的",f:685},
+{w:"overwhelm",p:"",m:"打击；压倒",f:686},
+{w:"simulate",p:"",m:"假装；模仿",f:687},
+{w:"simultaneously",p:"",m:"同时地",f:688}
 ];
 const $=id=>document.getElementById(id);let mode="choice",current=null,locked=false,session=0;
 let stats=JSON.parse(localStorage.getItem("es_stats")||'{"total":0,"correct":0,"wrong":[]}');
