@@ -1,5 +1,35 @@
 const words=[
 {w:"personal",p:"/ˈpɜːsənl/",m:"私人的",f:310},{w:"tie",p:"/taɪ/",m:"系；联系",f:289},{w:"still",p:"/stɪl/",m:"静止的；甚至；仍然",f:237},{w:"offer",p:"/ˈɒfə(r)/",m:"提供",f:228},{w:"addition",p:"/əˈdɪʃn/",m:"增加",f:202},{w:"success",p:"/səkˈses/",m:"成功",f:188},{w:"produce",p:"/prəˈdjuːs/",m:"生产；引起",f:187},{w:"expect",p:"/ɪkˈspekt/",m:"预料；期待",f:185},{w:"cause",p:"/kɔːz/",m:"引起；原因；事业",f:178},{w:"state",p:"/steɪt/",m:"情形；状态；声明",f:177},{w:"manage",p:"/ˈmænɪdʒ/",m:"管理；设法（to）",f:169},{w:"directly",p:"/dəˈrektli/",m:"直接地",f:166},{w:"improve",p:"/ɪmˈpruːv/",m:"改善；提高",f:165},{w:"wonder",p:"/ˈwʌndə(r)/",m:"奇迹；想知道",f:162},{w:"present",p:"/ˈpreznt/",m:"当前的；出席的；呈现；礼物",f:160},{w:"underline",p:"/ˌʌndəˈlaɪn/",m:"在……下面划线；强调",f:160},{w:"mislead",p:"/ˌmɪsˈliːd/",m:"误导",f:159},{w:"complete",p:"/kəmˈpliːt/",m:"完成；完成的；导致（to）",f:157},{w:"lead",p:"/liːd/",m:"过（……的生活）；领头；领先",f:154},{w:"sensitive",p:"/ˈsensətɪv/",m:"敏感的",f:153},{w:"valuable",p:"/ˈvæljuəbl/",m:"宝贵的",f:147},{w:"courageous",p:"/kəˈreɪdʒəs/",m:"勇敢的",f:146},{w:"tend",p:"/tend/",m:"趋向；照顾（to）",f:144},{w:"matter",p:"/ˈmætə(r)/",m:"事情；要紧",f:141},{w:"realise",p:"/ˈriːəlaɪz/",m:"意识到；实现（梦想）",f:136},{w:"acceptable",p:"/əkˈseptəbl/",m:"可接受的",f:131},{w:"consider",p:"/kənˈsɪdə(r)/",m:"考虑；认为",f:131},{w:"support",p:"/səˈpɔːt/",m:"支持",f:126},{w:"fit",p:"/fɪt/",m:"适宜的；健康的；安装（in）",f:125},{w:"hang",p:"/hæŋ/",m:"悬挂",f:124}
+,
+{w:"protect",p:"",m:"保护",f:31},
+{w:"professional",p:"",m:"专业的；职业；专业",f:32},
+{w:"widen",p:"",m:"使变宽",f:33},
+{w:"require",p:"",m:"要求",f:34},
+{w:"creative",p:"",m:"有创造性的",f:35},
+{w:"deal",p:"",m:"处理；交易",f:36},
+{w:"popularity",p:"",m:"普及；流行",f:37},
+{w:"attend",p:"",m:"出席；关心；处理",f:38},
+{w:"prefer",p:"",m:"更喜欢",f:39},
+{w:"wild",p:"",m:"野生的",f:40},
+{w:"quality",p:"",m:"质量；品质",f:41},
+{w:"perform",p:"",m:"执行；表演",f:42},
+{w:"promise",p:"",m:"诺言；允诺；答应",f:43},
+{w:"necessarily",p:"",m:"必然地",f:44},
+{w:"store",p:"",m:"储存；商店",f:45},
+{w:"general",p:"",m:"普遍的",f:46},
+{w:"condition",p:"",m:"情况；条件",f:47},
+{w:"vary",p:"",m:"改变；不同",f:48},
+{w:"suffer",p:"",m:"遭受",f:49},
+{w:"speech",p:"",m:"演讲",f:50},
+{w:"respect",p:"",m:"尊敬；尊重",f:51},
+{w:"disappoint",p:"",m:"使失望",f:52},
+{w:"simplify",p:"",m:"简化；使简单",f:53},
+{w:"raise",p:"",m:"举起；筹集；提出",f:54},
+{w:"refer",p:"",m:"涉及；提到；查阅",f:55},
+{w:"achievement",p:"",m:"成就",f:56},
+{w:"particular",p:"",m:"特别的",f:57},
+{w:"prevent",p:"",m:"阻止",f:58},
+{w:"regular",p:"",m:"有规律的；定期的",f:59}
 ];
 const $=id=>document.getElementById(id);let mode="choice",current=null,locked=false,session=0;
 let stats=JSON.parse(localStorage.getItem("es_stats")||'{"total":0,"correct":0,"wrong":[]}');
