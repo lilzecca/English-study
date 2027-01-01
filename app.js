@@ -676,7 +676,7 @@ function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function optionsFor(w,reverse){let pool=shuffle(words.filter(x=>x!==w)).slice(0,3);return shuffle([w,...pool]).map(x=>reverse?x.w:x.m)}
 function setMode(m){mode=m;session=0;questionQueue=[];document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));$("modeLabel").textContent=({choice:"英译中 · 选择题",reverse:"中译英 · 选择题",spell:"拼写挑战",wrong:"错题复习"})[m];nextQuestion()}
 function nextQuestion(){
-let pool=mode==="wrong"?stats.wrong.map(w=>words.find(x=>x.w===w)).filter(Boolean):words;
+let pool=[...new Map((mode==="wrong"?stats.wrong.map(w=>words.find(x=>x.w===w)).filter(Boolean):words).map(x=>[x.w,x])).values()];
 if(!pool.length){$("word").textContent="错题本空空如也";$("phonetic").textContent="继续保持！";$("choices").innerHTML="";$("feedback").textContent="目前没有需要复习的错词。";$("next").disabled=true;return}
 if(!questionQueue.length){
 if(session>0){$("word").textContent="本轮题目已完成";$("phonetic").textContent="太棒了！本轮所有题目都已完成。";$("hint").textContent="本轮结束";$("choices").innerHTML="";$("spellArea").classList.add("hidden");$("feedback").textContent="点击右上方“重新开始本轮”，即可重新随机抽题。";$("next").disabled=true;return}
