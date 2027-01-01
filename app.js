@@ -669,22 +669,28 @@ const words=[
 {w:"simulate",p:"",m:"假装；模仿",f:687},
 {w:"simultaneously",p:"",m:"同时地",f:688}
 ];
-const $=id=>document.getElementById(id);let mode="choice",current=null,locked=false,session=0,questionQueue=[];
+const $=id=>document.getElementById(id);let mode="choice",current=null,locked=false,session=0,questionQueue=[],brushMode="random";
+function pageOf(word){const index=words.indexOf(word);if(index>=0&&index<30)return 1;const n=Number(word.f);if(n>=31&&n<=60)return 2;if(n>=61&&n<=668)return Math.floor((n-61)/32)+3;if(n>=669&&n<=688)return 22;return 0;}
 let stats=JSON.parse(localStorage.getItem("es_stats")||'{"total":0,"correct":0,"wrong":[]}');
 function save(){localStorage.setItem("es_stats",JSON.stringify(stats));$("total").textContent=stats.total;$("correct").textContent=stats.correct;$("rate").textContent=stats.total?Math.round(stats.correct/stats.total*100)+"%":"0%";$("wrongCount").textContent=stats.wrong.length}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function optionsFor(w,reverse){let pool=shuffle(words.filter(x=>x!==w)).slice(0,3);return shuffle([w,...pool]).map(x=>reverse?x.w:x.m)}
 function setMode(m){mode=m;session=0;questionQueue=[];document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));$("modeLabel").textContent=({choice:"英译中 · 选择题",reverse:"中译英 · 选择题",spell:"拼写挑战",wrong:"错题复习"})[m];nextQuestion()}
 function nextQuestion(){
-let pool=[...new Map((mode==="wrong"?stats.wrong.map(w=>words.find(x=>x.w===w)).filter(Boolean):words).map(x=>[x.w,x])).values()];
+const selectedPage=Number($("pageSelect").value);
+let pool=[...new Map((mode==="wrong"?stats.wrong.map(w=>words.find(x=>x.w===w)).filter(Boolean):words).filter(x=>pageOf(x)===selectedPage).map(x=>[x.w,x])).values()];
+pool.sort((a,b)=>selectedPage===1?words.indexOf(a)-words.indexOf(b):Number(a.f)-Number(b.f));
 if(!pool.length){$("word").textContent="错题本空空如也";$("phonetic").textContent="继续保持！";$("choices").innerHTML="";$("feedback").textContent="目前没有需要复习的错词。";$("next").disabled=true;return}
 if(!questionQueue.length){
 if(session>0){$("word").textContent="本轮题目已完成";$("phonetic").textContent="太棒了！本轮所有题目都已完成。";$("hint").textContent="本轮结束";$("choices").innerHTML="";$("spellArea").classList.add("hidden");$("feedback").textContent="点击右上方“重新开始本轮”，即可重新随机抽题。";$("next").disabled=true;return}
-questionQueue=shuffle(pool);
+questionQueue=brushMode==="random"?shuffle(pool):pool.slice();
 }
 current=questionQueue.pop();locked=false;session++;$("progress").textContent="本轮第 "+session+" 题 / 共 "+pool.length+" 题";$("word").textContent=mode==="reverse"?current.m:current.w;$("phonetic").textContent=mode==="reverse"?"根据中文回忆英文":current.p;$("hint").textContent=mode==="spell"?"请根据中文释义拼写单词":mode==="reverse"?"请选择对应的英文单词":"请选择正确的中文意思";$("feedback").textContent="";$("feedback").className="feedback";$("next").disabled=true;$("showAnswer").textContent="查看释义";
 const spell=mode==="spell";$("spellArea").classList.toggle("hidden",!spell);$("choices").classList.toggle("hidden",spell);$("answerInput").value="";
 if(!spell){let opts=optionsFor(current,mode==="reverse");$("choices").innerHTML="";opts.forEach(v=>{let b=document.createElement("button");b.className="choice";b.textContent=v;b.onclick=()=>check(v,mode==="reverse"?current.w:current.m,b);$("choices").append(b)})}
 }function check(value,expected,button){if(locked)return;locked=true;let ok=value===expected;stats.total++;if(ok){stats.correct++;$("feedback").textContent="回答正确！继续保持。";$("feedback").className="feedback good";if(mode==="wrong")stats.wrong=stats.wrong.filter(x=>x!==current.w)}else{$("feedback").textContent="再记一下："+current.w+" — "+current.m;$("feedback").className="feedback bad";if(!stats.wrong.includes(current.w))stats.wrong.push(current.w)}document.querySelectorAll(".choice").forEach(b=>{b.disabled=true;if(b.textContent===expected)b.classList.add("correct")});if(button&&!ok)button.classList.add("incorrect");$("next").disabled=false;save()}
 function submit(){let v=$("answerInput").value.trim().toLowerCase();check(v,current.w,null)}
-document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$("next").onclick=nextQuestion;$("submitAnswer").onclick=submit;$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("showAnswer").onclick=()=>{$("feedback").textContent=current.w+"  /  "+current.p+"  /  "+current.m;$("feedback").className="feedback";};$("reset").onclick=()=>{session=0;questionQueue=[];$("next").disabled=true;nextQuestion()};$("export").onclick=()=>{let blob=new Blob([JSON.stringify({stats,words},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="english-study-record.json";a.click();URL.revokeObjectURL(a.href)};save();nextQuestion();
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$("pageSelect").onchange=()=>{session=0;questionQueue=[];nextQuestion()};
+$("brushMode").onchange=()=>{brushMode=$("brushMode").value;session=0;questionQueue=[];nextQuestion()};
+$("next").onclick=nextQuestion;$("submitAnswer").onclick=submit;$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter")submit()});$("showAnswer").onclick=()=>{$("feedback").textContent=current.w+"  /  "+current.p+"  /  "+current.m;$("feedback").className="feedback";};$("reset").onclick=()=>{session=0;questionQueue=[];$("next").disabled=true;nextQuestion()};$("export").onclick=()=>{let blob=new Blob([JSON.stringify({stats,words},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="english-study-record.json";a.click();URL.revokeObjectURL(a.href)};save();nextQuestion();
